@@ -74,26 +74,26 @@ WSGI_APPLICATION = 'medicalapp.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-# Using SQLite temporarily to fix the connection issue
+# Using MySQL as required
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'medicalapp',
+        'USER': 'root',
+        'PASSWORD': 'mysql@123',  # IMPORTANT: Set this to your actual MySQL root password if you have one!
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        }
     }
 }
 
-# MySQL configuration - uncomment and set correct password when MySQL is properly configured
+# SQLite configuration - commented out
 # DATABASES = {
 #     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': os.getenv('MYSQL_DATABASE', 'medicalapp'),
-#         'USER': os.getenv('MYSQL_USER', 'root'),
-#         'PASSWORD': os.getenv('MYSQL_PASSWORD', 'your_mysql_password'),  # Replace with your actual MySQL password
-#         'HOST': os.getenv('MYSQL_HOST', '127.0.0.1'),
-#         'PORT': os.getenv('MYSQL_PORT', '3306'),
-#         'OPTIONS': {
-#             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-#         }
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
 #     }
 # }
 
