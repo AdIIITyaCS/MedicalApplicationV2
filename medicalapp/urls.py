@@ -23,6 +23,7 @@ from django.shortcuts import redirect
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
+    path('blog/', include('blog.urls', namespace='blog')),
     path('', lambda request: redirect('login')),  # Redirect root to login
 ]
 

@@ -18,6 +18,14 @@
           </div>
         </div>
         <div class="card-body p-4">
+          <!-- Blog links for patients -->
+          <div class="mb-4">
+            <h4 class="mb-3">Health Information</h4>
+            <div class="d-flex gap-2">
+              <a href="{% url 'blog:post_list' %}" class="btn btn-primary">Browse Health Blogs</a>
+            </div>
+          </div>
+
           <div class="row">
             <div class="col-md-4 text-center mb-4">
               {% if user.profile_picture %}
